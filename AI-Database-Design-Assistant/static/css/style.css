@@ -1,0 +1,6 @@
+:root{--p:#6f42c1}body{background:#f6f3fc}.side{position:fixed;inset:0 auto 0 0;width:210px;background:#fff;padding:18px;box-shadow:2px 0 12px #6f42c122}
+.side h5{color:var(--p);margin-bottom:20px}.side a{display:block;padding:9px 12px;border-radius:10px;color:#444;cursor:pointer;transition:.2s}.side a:hover,.side a.on{background:var(--p);color:#fff}
+main{margin-left:230px;padding:24px}section{display:none}section.on{display:block}.btn-purple{background:var(--p);color:#fff}.btn-purple:hover{background:#5a32a3;color:#fff}
+.cardx{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #6f42c11f;transition:.2s}.cardx:hover{transform:translateY(-3px)}.cardx b{font-size:1.8rem;color:var(--p)}
+pre{background:#fff;border-radius:12px;padding:12px;white-space:pre-wrap}#toast{position:fixed;right:16px;top:16px;z-index:9}#toast div{background:#333;color:#fff;padding:10px 16px;border-radius:10px;margin-bottom:6px}
+#erbox{background:#fff;border-radius:12px;overflow:auto;height:70vh}#ergraph{transform-origin:0 0}@media(max-width:768px){.side{position:static;width:auto}main{margin:0}}

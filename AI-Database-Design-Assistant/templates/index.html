@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Database Design Assistant</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet"></head><body>
+<nav class="side"><h5><i class="bi bi-diagram-3"></i> DB Assistant</h5>
+<a data-t="dash">Dashboard</a><a data-t="analyze">Analyze</a><a data-t="tables">Tables &amp; Editor</a><a data-t="rels">Relationships</a>
+<a data-t="norm">Normalization</a><a data-t="sql">SQL &amp; Indexes</a><a data-t="query">Query Generator</a><a data-t="er">ER Diagram</a><a data-t="exp">Export</a></nav>
+<main><div id="toast"></div><div id="cur" class="text-muted mb-2"></div>
+<section id="dash"><div class="row g-3" id="cards"></div><h6 class="mt-4">Recent projects</h6><div id="projects"></div></section>
+<section id="analyze"><h4>Requirement analysis</h4><input id="pname" class="form-control mb-2" placeholder="Project name">
+<textarea id="req" rows="6" class="form-control mb-2" placeholder="Create a college management database with students, teachers, courses, and departments. Each student can enroll in multiple courses..."></textarea>
+<button id="go" class="btn btn-purple">Analyze</button><span id="spin" class="spinner-border spinner-border-sm ms-2 d-none"></span><pre id="parsed" class="mt-3"></pre></section>
+<section id="tables"><h4>Schema editor</h4><p class="small">Edit the JSON (rename tables, add/delete columns, change types, pk/nn/unique/fk) and save. It is validated, then SQL, ER and normalization update.</p>
+<textarea id="schema" rows="18" class="form-control font-monospace"></textarea><button id="save" class="btn btn-purple mt-2">Validate &amp; save</button><pre id="errs" class="text-danger"></pre></section>
+<section id="rels"><h4>Relationships</h4><table class="table" id="reltab"></table></section>
+<section id="norm"><h4>Normalization</h4><div id="normout"></div></section>
+<section id="sql"><h4>SQL</h4><select id="dialect" class="form-select w-auto mb-2"><option>sqlite</option><option>mysql</option><option>postgres</option></select>
+<pre id="sqlout"></pre><button class="btn btn-sm btn-purple" id="copy">Copy</button> <button class="btn btn-sm btn-outline-secondary" id="dl">Download</button>
+<h6 class="mt-4">Index recommendations</h6><div id="idx"></div><h6 class="mt-3">Optimization tips</h6><ul id="tips"></ul></section>
+<section id="query"><h4>Query generator</h4><input id="qreq" class="form-control mb-2" placeholder="Get all students enrolled in the Java course"><button id="qgo" class="btn btn-purple">Generate</button>
+<pre id="qout" class="mt-3"></pre><p id="qexp"></p><button class="btn btn-sm btn-outline-secondary" id="qcopy">Copy</button></section>
+<section id="er"><h4>ER diagram</h4><div class="mb-2"><button class="btn btn-sm btn-purple" id="zi">+</button> <button class="btn btn-sm btn-purple" id="zo">−</button> <button class="btn btn-sm btn-outline-secondary" id="zr">Reset</button>
+<button class="btn btn-sm btn-outline-secondary" id="fs">Full screen</button> <button class="btn btn-sm btn-outline-secondary" id="svg">Download SVG</button></div><div id="erbox"><div id="ergraph"></div></div></section>
+<section id="exp"><h4>Export</h4><p>Dialect: use the selector on the SQL tab.</p><a class="btn btn-purple" id="xsql">SQL file</a> <a class="btn btn-outline-secondary" id="xjson">Schema JSON</a> <button class="btn btn-outline-secondary" id="xsvg">ER diagram SVG</button></section>
+</main><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script src="/static/js/main.js"></script></body></html>
